@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Cromos Eco-Duel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="controls">
+        <header class="app-header">
+            <h2 data-i18n="title">🛠️ Editor</h2>
+            <div class="settings-row">
+                <select id="lang-selector" onchange="changeLanguage(this.value)" class="lang-select">
+                    <option value="ca">CA</option>
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+                <button class="theme-btn" onclick="toggleTheme()" title="Canviar Tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="theme-btn delete-btn" onclick="resetCard()" title="Esborrar tot / Cromo Nou">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+            </div>
+        </header>
+        
+        <div class="scroll-content">
+            <div class="form-group">
+                <label data-i18n="typeLabel">Tipus de Cromo</label>
+                <div class="type-selector">
+                    <button class="type-btn active-fauna" onclick="setType('fauna')" id="btn-fauna">
+                        <i class="fas fa-paw"></i> Fauna
+                    </button>
+                    <button class="type-btn" onclick="setType('flora')" id="btn-flora">
+                        <i class="fas fa-leaf"></i> Flora
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label data-i18n="nameLabel">Nom</label>
+                    <input type="text" id="inp-name" value="Senglar" oninput="updateCard()" placeholder="Ex: Senglar">
+                </div>
+                
+                <div class="form-group">
+                    <label data-i18n="groupLabel">Grup / Subtítol</label>
+                    
+                    <select id="inp-sub" onchange="toggleCustomGroup()">
+                        </select>
+
+                    <input type="text" id="inp-sub-custom" 
+                           placeholder="Escriu el grup..." 
+                           style="display: none; margin-top: 5px;" 
+                           oninput="updateCard()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="imageLabel">Imatge</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="inp-file" accept="image/*" onchange="loadImage(event)">
+                    <span class="file-custom-label"><i class="fas fa-upload"></i> Pujar Imatge</span>
+                </div>
+            </div>
+
+            <div class="sliders-section">
+                <div class="form-group">
+                    <div class="label-row">
+                        <label data-i18n="sizeLabel">Mida</label>
+                        <span class="range-value" id="val-size">7</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="7" id="rng-size" oninput="updateCard()">
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label id="lbl-speed">Velocitat</label>
+                        <span class="range-value" id="val-speed">5</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="5" id="rng-speed" oninput="updateCard()">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label data-i18n="trophicLabel">Nivell Tròfic</label>
+                    <select id="sel-trophic" onchange="updateCard()">
+                        <option value="1">1 - Productor</option>
+                        <option value="2">2 - Herbívor</option>
+                        <option value="3" selected>3 - Omnívor / Insectívor</option>
+                        <option value="4">4 - Superdepredador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="rarityLabel">Raresa</label>
+                    <select id="sel-rarity" onchange="updateCard()">
+                        <option value="⭐">⭐ Comú</option>
+                        <option value="⭐⭐">⭐⭐ Vulnerable</option>
+                        <option value="⭐⭐⭐">⭐⭐⭐ En Perill</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="icons-grid">
+                <div class="form-group">
+                    <label data-i18n="icon1Label">Dieta / Tipus</label>
+                    <select id="icon-1" onchange="updateCard()">
+                        <option value="fa-drumstick-bite">Carn</option>
+                        <option value="fa-leaf">Fulles</option>
+                        <option value="fa-burger">Omnívor</option>
+                        <option value="fa-bug">Insectívor</option>
+                        <option value="fa-tree">Arbre</option>
+                        <option value="fa-seedling">Herba</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="icon2Label">Hàbitat</label>
+                    <select id="icon-2" onchange="updateCard()">
+                        <option value="fa-tree">Bosc</option>
+                        <option value="fa-water">Riu</option>
+                        <option value="fa-sun">Sol / Secà</option>
+                        <option value="fa-mountain">Muntanya</option>
+                        <option value="fa-city">Ciutat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="icon3Label">Activitat</label>
+                    <select id="icon-3" onchange="updateCard()">
+                        <option value="fa-sun">Diürn</option>
+                        <option value="fa-moon">Nocturn</option>
+                        <option value="fa-fire">Resistent foc</option>
+                        <option value="fa-snowflake">Hivern</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="curiosityLabel">Dada curiosa</label>
+                <textarea id="inp-desc" rows="3" oninput="updateCard()">Té un olfacte increïble.</textarea>
+            </div>
+            
+            <div class="row">
+                <div class="form-group" style="flex: 2;">
+                    <label data-i18n="collectionLabel">Col·lecció</label>
+                    
+                    <select id="sel-collection" onchange="toggleCustomCollection()">
+                        <optgroup label="Primària">
+                            <option value="1r Primària">1r Primària</option>
+                            <option value="2n Primària">2n Primària</option>
+                            <option value="3r Primària">3r Primària</option>
+                            <option value="4t Primària">4t Primària</option>
+                            <option value="5è Primària" selected>5è Primària</option>
+                            <option value="6è Primària">6è Primària</option>
+                        </optgroup>
+                        <optgroup label="Secundària (ESO)">
+                            <option value="1r ESO">1r ESO</option>
+                            <option value="2n ESO">2n ESO</option>
+                            <option value="3r ESO">3r ESO</option>
+                            <option value="4t ESO">4t ESO</option>
+                        </optgroup>
+                        <optgroup label="Post-Obligatòria">
+                            <option value="1r Batxillerat">1r Batxillerat</option>
+                            <option value="2n Batxillerat">2n Batxillerat</option>
+                            <option value="FP Bàsica">FP Bàsica</option>
+                        </optgroup>
+                        <option value="custom">✎ Altres / Personalitzat...</option>
+                    </select>
+
+                    <input type="text" id="inp-collection-custom" 
+                           placeholder="Nom de la col·lecció..." 
+                           style="display: none; margin-top: 5px;" 
+                           oninput="updateCard()">
+                </div>
+
+                <div class="form-group" style="flex: 1;">
+                    <label data-i18n="numberLabel">Número</label>
+                    <input type="number" id="inp-number" value="1" min="1" max="999" oninput="updateCard()">
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="preview-area">
+        
+        <div class="actions-bar">
+            <button class="action-btn download-btn" onclick="downloadCard()">
+                <i class="fas fa-download"></i> <span data-i18n="btnDownload">Descarregar</span>
+            </button>
+            <button class="action-btn copy-btn" onclick="copyCard()">
+                <i class="fas fa-copy"></i> <span data-i18n="btnCopy">Copiar</span>
+            </button>
+        </div>
+
+        <div class="card" id="card-preview" data-type="fauna">
+            <div class="header">
+                <span class="name" id="out-name">Senglar</span>
+                <span class="icon-text" id="out-sub">🐾 Mamífer</span>
+            </div>
+            <div class="image-container" id="img-container">
+                <div class="image-placeholder" id="img-placeholder"><i class="fas fa-camera"></i></div>
+                <div class="rarity-badge" id="out-rarity">⭐</div>
+            </div>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-label" data-i18n="statSize">Mida</div>
+                    <div class="stat-value" id="out-size">7</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label" data-i18n="statLevel">Nivell</div>
+                    <div class="trophic-circle bg-t-3" id="out-trophic">3</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label" id="lbl-out-speed">Velocitat</div>
+                    <div class="stat-value" id="out-speed">5</div>
+                </div>
+            </div>
+            <div class="icons-row">
+                <div class="icon-badge"><i class="fas fa-burger" id="out-icon-1"></i></div>
+                <div class="icon-badge"><i class="fas fa-tree" id="out-icon-2"></i></div>
+                <div class="icon-badge"><i class="fas fa-moon" id="out-icon-3"></i></div>
+            </div>
+            <div class="description-box" id="out-desc">"Té un olfacte increïble."</div>
+            <div class="card-footer" id="out-footer">5è Primària - #01</div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div>© David Cordones 2026</div>
+        <div>
+            Codi: <a href="LICENSE.txt">AGPL v3</a> · 
+            Contingut: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
