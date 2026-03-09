@@ -28,7 +28,40 @@ const translations = {
         // Llistes de Grups
         groupsFauna: ["Mamífer", "Ocell", "Rèptil", "Amfibi", "Peix", "Insecte", "Aràcnid", "Mol·lusc", "Altres..."],
         groupsFlora: ["Arbre", "Arbust", "Herba", "Flor", "Falguera", "Molsa", "Fong", "Alga", "Altres..."],
-        customGroupPlaceholder: "Escriu el grup..."
+        customGroupPlaceholder: "Escriu el grup...",
+        // Selectors
+        trophicLevels: [
+            {v: "1", l: "1 - Productor"},
+            {v: "2", l: "2 - Herbívor"},
+            {v: "3", l: "3 - Omnívor / Insectívor"},
+            {v: "4", l: "4 - Superdepredador"}
+        ],
+        rarities: [
+            {v: "⭐", l: "⭐ Comú"},
+            {v: "⭐⭐", l: "⭐⭐ Vulnerable"},
+            {v: "⭐⭐⭐", l: "⭐⭐⭐ En Perill"}
+        ],
+        diets: [
+            {v: "fa-drumstick-bite", l: "Carn"},
+            {v: "fa-leaf", l: "Fulles"},
+            {v: "fa-burger", l: "Omnívor"},
+            {v: "fa-bug", l: "Insectívor"},
+            {v: "fa-tree", l: "Arbre"},
+            {v: "fa-seedling", l: "Herba"}
+        ],
+        habitats: [
+            {v: "fa-tree", l: "Bosc"},
+            {v: "fa-water", l: "Riu"},
+            {v: "fa-sun", l: "Sol / Secà"},
+            {v: "fa-mountain", l: "Muntanya"},
+            {v: "fa-city", l: "Ciutat"}
+        ],
+        activities: [
+            {v: "fa-sun", l: "Diürn"},
+            {v: "fa-moon", l: "Nocturn"},
+            {v: "fa-fire", l: "Resistent foc"},
+            {v: "fa-snowflake", l: "Hivern"}
+        ]
     },
     es: {
         title: "🛠️ Editor Eco-Duel",
@@ -58,7 +91,40 @@ const translations = {
         // Listas de Grupos
         groupsFauna: ["Mamífero", "Ave", "Reptil", "Anfibio", "Pez", "Insecto", "Arácnido", "Molusco", "Otros..."],
         groupsFlora: ["Árbol", "Arbusto", "Hierba", "Flor", "Helecho", "Musgo", "Hongo", "Alga", "Otros..."],
-        customGroupPlaceholder: "Escribe el grupo..."
+        customGroupPlaceholder: "Escribe el grupo...",
+        // Selectores
+        trophicLevels: [
+            {v: "1", l: "1 - Productor"},
+            {v: "2", l: "2 - Herbívoro"},
+            {v: "3", l: "3 - Omnívoro / Insectívoro"},
+            {v: "4", l: "4 - Superdepredador"}
+        ],
+        rarities: [
+            {v: "⭐", l: "⭐ Común"},
+            {v: "⭐⭐", l: "⭐⭐ Vulnerable"},
+            {v: "⭐⭐⭐", l: "⭐⭐⭐ En Peligro"}
+        ],
+        diets: [
+            {v: "fa-drumstick-bite", l: "Carne"},
+            {v: "fa-leaf", l: "Hojas"},
+            {v: "fa-burger", l: "Omnívoro"},
+            {v: "fa-bug", l: "Insectívoro"},
+            {v: "fa-tree", l: "Árbol"},
+            {v: "fa-seedling", l: "Hierba"}
+        ],
+        habitats: [
+            {v: "fa-tree", l: "Bosque"},
+            {v: "fa-water", l: "Río"},
+            {v: "fa-sun", l: "Sol / Secano"},
+            {v: "fa-mountain", l: "Montaña"},
+            {v: "fa-city", l: "Ciudad"}
+        ],
+        activities: [
+            {v: "fa-sun", l: "Diurno"},
+            {v: "fa-moon", l: "Nocturno"},
+            {v: "fa-fire", l: "Resistente fuego"},
+            {v: "fa-snowflake", l: "Invierno"}
+        ]
     },
     en: {
         title: "🛠️ Eco-Duel Editor",
@@ -88,7 +154,40 @@ const translations = {
         // Group Lists
         groupsFauna: ["Mammal", "Bird", "Reptile", "Amphibian", "Fish", "Insect", "Arachnid", "Mollusk", "Other..."],
         groupsFlora: ["Tree", "Shrub", "Herb", "Flower", "Fern", "Moss", "Fungus", "Algae", "Other..."],
-        customGroupPlaceholder: "Type the group..."
+        customGroupPlaceholder: "Type the group...",
+        // Selectors
+        trophicLevels: [
+            {v: "1", l: "1 - Producer"},
+            {v: "2", l: "2 - Herbivore"},
+            {v: "3", l: "3 - Omnivore / Insectivore"},
+            {v: "4", l: "4 - Apex Predator"}
+        ],
+        rarities: [
+            {v: "⭐", l: "⭐ Common"},
+            {v: "⭐⭐", l: "⭐⭐ Vulnerable"},
+            {v: "⭐⭐⭐", l: "⭐⭐⭐ Endangered"}
+        ],
+        diets: [
+            {v: "fa-drumstick-bite", l: "Meat"},
+            {v: "fa-leaf", l: "Leaves"},
+            {v: "fa-burger", l: "Omnivore"},
+            {v: "fa-bug", l: "Insectivore"},
+            {v: "fa-tree", l: "Tree"},
+            {v: "fa-seedling", l: "Herb"}
+        ],
+        habitats: [
+            {v: "fa-tree", l: "Forest"},
+            {v: "fa-water", l: "River"},
+            {v: "fa-sun", l: "Sun / Dryland"},
+            {v: "fa-mountain", l: "Mountain"},
+            {v: "fa-city", l: "City"}
+        ],
+        activities: [
+            {v: "fa-sun", l: "Diurnal"},
+            {v: "fa-moon", l: "Nocturnal"},
+            {v: "fa-fire", l: "Fire resistant"},
+            {v: "fa-snowflake", l: "Winter"}
+        ]
     }
 };
 
@@ -106,6 +205,7 @@ window.addEventListener('DOMContentLoaded', () => {
     
     // 2. Inicialitzem llistes i carta
     populateGroupSelector();
+    populateAllSelectors();
     
     // 3. CARREGUEM DADES DE LA MEMÒRIA (Auto-save)
     loadFromLocal();
@@ -127,6 +227,7 @@ function changeLanguage(lang) {
     const type = document.getElementById('card-preview').getAttribute('data-type');
     updateDynamicLabels(type);
     populateGroupSelector();
+    populateAllSelectors();
     updateCard();
 }
 
@@ -264,7 +365,44 @@ function updateCard() {
     saveToLocal();
 }
 
-/* --- GESTIÓ DEL SELECTOR DE GRUP --- */
+/* --- GESTIÓ DELS SELECTORS --- */
+function populateAllSelectors() {
+    const t = translations[currentLang];
+    
+    fillSelect('sel-trophic', t.trophicLevels);
+    fillSelect('sel-rarity', t.rarities);
+    fillSelect('icon-1', t.diets);
+    fillSelect('icon-2', t.habitats);
+    fillSelect('icon-3', t.activities);
+}
+
+function fillSelect(id, data) {
+    const select = document.getElementById(id);
+    if (!select) return;
+    
+    const prevValue = select.value;
+    select.innerHTML = "";
+    
+    data.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.v;
+        opt.textContent = item.l;
+        select.appendChild(opt);
+    });
+    
+    // Restaurar valor previ si encara existeix
+    let exists = false;
+    for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === prevValue) {
+            exists = true;
+            break;
+        }
+    }
+    
+    if (exists) select.value = prevValue;
+    // else no fem res, select.selectedIndex serà 0 per defecte
+}
+
 function populateGroupSelector() {
     const type = document.getElementById('card-preview').getAttribute('data-type');
     const select = document.getElementById('inp-sub');

@@ -44,15 +44,15 @@
 
             <div class="row">
                 <div class="form-group">
-                    <label data-i18n="nameLabel">Nom</label>
+                    <label for="inp-name" data-i18n="nameLabel">Nom</label>
                     <input type="text" id="inp-name" value="Senglar" oninput="updateCard()" placeholder="Ex: Senglar">
                 </div>
                 
                 <div class="form-group">
-                    <label data-i18n="groupLabel">Grup / Subtítol</label>
+                    <label for="inp-sub" data-i18n="groupLabel">Grup / Subtítol</label>
                     
                     <select id="inp-sub" onchange="toggleCustomGroup()">
-                        </select>
+                    </select>
 
                     <input type="text" id="inp-sub-custom" 
                            placeholder="Escriu el grup..." 
@@ -62,7 +62,7 @@
             </div>
 
             <div class="form-group">
-                <label data-i18n="imageLabel">Imatge</label>
+                <label for="inp-file" data-i18n="imageLabel">Imatge</label>
                 <div class="file-input-wrapper">
                     <input type="file" id="inp-file" accept="image/*" onchange="loadImage(event)">
                     <span class="file-custom-label"><i class="fas fa-upload"></i> Pujar Imatge</span>
@@ -72,7 +72,7 @@
             <div class="sliders-section">
                 <div class="form-group">
                     <div class="label-row">
-                        <label data-i18n="sizeLabel">Mida</label>
+                        <label for="rng-size" data-i18n="sizeLabel">Mida</label>
                         <span class="range-value" id="val-size">7</span>
                     </div>
                     <input type="range" min="1" max="10" value="7" id="rng-size" oninput="updateCard()">
@@ -80,7 +80,7 @@
 
                 <div class="form-group">
                     <div class="label-row">
-                        <label id="lbl-speed">Velocitat</label>
+                        <label for="rng-speed" id="lbl-speed">Velocitat</label>
                         <span class="range-value" id="val-speed">5</span>
                     </div>
                     <input type="range" min="1" max="10" value="5" id="rng-speed" oninput="updateCard()">
@@ -89,65 +89,43 @@
 
             <div class="row">
                 <div class="form-group">
-                    <label data-i18n="trophicLabel">Nivell Tròfic</label>
+                    <label for="sel-trophic" data-i18n="trophicLabel">Nivell Tròfic</label>
                     <select id="sel-trophic" onchange="updateCard()">
-                        <option value="1">1 - Productor</option>
-                        <option value="2">2 - Herbívor</option>
-                        <option value="3" selected>3 - Omnívor / Insectívor</option>
-                        <option value="4">4 - Superdepredador</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label data-i18n="rarityLabel">Raresa</label>
+                    <label for="sel-rarity" data-i18n="rarityLabel">Raresa</label>
                     <select id="sel-rarity" onchange="updateCard()">
-                        <option value="⭐">⭐ Comú</option>
-                        <option value="⭐⭐">⭐⭐ Vulnerable</option>
-                        <option value="⭐⭐⭐">⭐⭐⭐ En Perill</option>
                     </select>
                 </div>
             </div>
 
             <div class="icons-grid">
                 <div class="form-group">
-                    <label data-i18n="icon1Label">Dieta / Tipus</label>
+                    <label for="icon-1" data-i18n="icon1Label">Dieta / Tipus</label>
                     <select id="icon-1" onchange="updateCard()">
-                        <option value="fa-drumstick-bite">Carn</option>
-                        <option value="fa-leaf">Fulles</option>
-                        <option value="fa-burger">Omnívor</option>
-                        <option value="fa-bug">Insectívor</option>
-                        <option value="fa-tree">Arbre</option>
-                        <option value="fa-seedling">Herba</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label data-i18n="icon2Label">Hàbitat</label>
+                    <label for="icon-2" data-i18n="icon2Label">Hàbitat</label>
                     <select id="icon-2" onchange="updateCard()">
-                        <option value="fa-tree">Bosc</option>
-                        <option value="fa-water">Riu</option>
-                        <option value="fa-sun">Sol / Secà</option>
-                        <option value="fa-mountain">Muntanya</option>
-                        <option value="fa-city">Ciutat</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label data-i18n="icon3Label">Activitat</label>
+                    <label for="icon-3" data-i18n="icon3Label">Activitat</label>
                     <select id="icon-3" onchange="updateCard()">
-                        <option value="fa-sun">Diürn</option>
-                        <option value="fa-moon">Nocturn</option>
-                        <option value="fa-fire">Resistent foc</option>
-                        <option value="fa-snowflake">Hivern</option>
                     </select>
                 </div>
             </div>
 
             <div class="form-group">
-                <label data-i18n="curiosityLabel">Dada curiosa</label>
+                <label for="inp-desc" data-i18n="curiosityLabel">Dada curiosa</label>
                 <textarea id="inp-desc" rows="3" oninput="updateCard()">Té un olfacte increïble.</textarea>
             </div>
             
             <div class="row">
                 <div class="form-group" style="flex: 2;">
-                    <label data-i18n="collectionLabel">Col·lecció</label>
+                    <label for="sel-collection" data-i18n="collectionLabel">Col·lecció</label>
                     
                     <select id="sel-collection" onchange="toggleCustomCollection()">
                         <optgroup label="Primària">
@@ -179,7 +157,7 @@
                 </div>
 
                 <div class="form-group" style="flex: 1;">
-                    <label data-i18n="numberLabel">Número</label>
+                    <label for="inp-number" data-i18n="numberLabel">Número</label>
                     <input type="number" id="inp-number" value="1" min="1" max="999" oninput="updateCard()">
                 </div>
             </div>
